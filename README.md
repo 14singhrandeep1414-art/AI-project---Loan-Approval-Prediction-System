@@ -1,88 +1,76 @@
-# PLASMO: AI-Based Malaria Cell Image Classification
+Loan Approval Prediction System
+A machine learning project that predicts whether a loan application is likely to be Approved or Rejected based on applicant and loan-related information.
 
-A deep learning system that classifies segmented red blood cell images as **Parasitized** or **Uninfected**, using a custom Convolutional Neural Network (CNN) with Grad-CAM visual explanations.
+This project was developed as part of the AI for Engineers course. It uses features such as annual income, loan amount, loan term, CIBIL score, number of dependents, education, employment status, and asset values to study loan approval patterns and build a prediction model.
+Project Overview
+Loan approval decisions depend on several financial and personal factors. This project explores how machine learning can be used to analyse applicant information and predict the recorded loan approval status.
 
-> **Disclaimer:** This is an educational prototype. It is not a medical device and must not replace laboratory testing or clinical judgment.
+The work is implemented in a Jupyter Notebook, with a cleaned loan dataset provided in the repository.
+Features
+- Loads and explores the loan application dataset.
+- Uses applicant and financial details as input features.
+- Performs data preparation for machine learning.
+- Builds and evaluates a loan approval prediction model.
+- Predicts whether an application is classified as Approved or Rejected.
+Dataset
+The repository includes the cleaned dataset:
+- loan_data_clean spreadsheet.xlsx
+The dataset contains applicant and loan details, including:
+- Number of dependents
+- Education
+- Self-employment status
+- Annual income
+- Loan amount
+- Loan term
+- CIBIL score
+- Residential, commercial, luxury, and bank asset values
+- Loan approval status (target)
+Technologies Used
+- Python
+- Jupyter Notebook
+- Pandas – data handling and analysis
+- NumPy – numerical operations
+- Scikit-learn – machine learning
+- Matplotlib / Seaborn – data visualisation
+Repository Structure
+AI-project---Loan-Approval-Prediction-System/
+│
+├── Final_Project.ipynb
+├── loan_data_clean spreadsheet.xlsx
+├── HDFC_ai_ppt.pdf
+├── HDFC_report.pdf
+└── README.md
+Getting Started
+1. Clone the repository
+git clone https://github.com/14singhrandeep1414-art/AI-project---Loan-Approval-Prediction-System.git
+2. Open the project folder
+cd AI-project---Loan-Approval-Prediction-System
+3. Install the required libraries
+Make sure Python is installed, then run:
+pip install numpy pandas scikit-learn matplotlib seaborn openpyxl jupyter
+4. Launch Jupyter Notebook
+jupyter notebook
+Open Final_Project.ipynb and run the notebook cells in order.
+How It Works
+1. The notebook loads the loan dataset.
+2. The data is explored and prepared for modelling.
+3. Applicant and loan-related attributes are used to train a machine learning model.
+4. The model is evaluated using the available data.
+5. The model predicts the loan application status as Approved or Rejected.
+Project Files
+File	Description
+Final_Project.ipynb	Main notebook containing the project workflow and model implementation
+loan_data_clean spreadsheet.xlsx	Cleaned loan application dataset
+HDFC_ai_ppt.pdf	Project presentation
+HDFC_report.pdf	Project report
+Future Improvements
+- Compare multiple machine learning algorithms.
+- Improve model performance through hyperparameter tuning.
+- Add a simple web interface for entering applicant details.
+- Provide clearer explanations of the factors influencing predictions.
+Disclaimer
+This project is intended for educational purposes only. Its predictions should not be used as the sole basis for real-world loan approval or financial decisions.
+Author
+Randeep Singh
 
-## Overview
-
-Malaria is usually diagnosed by microscopic examination of Giemsa-stained blood films. This process is slow and depends heavily on the skill of the microscopist. PLASMO explores how computer vision can support screening by classifying individual cell images and showing which regions influenced each prediction.
-
-## Key Features
-
-- Binary classification of single red blood cell images
-- Grad-CAM heatmaps for model interpretability
-- FastAPI backend with a `POST /predict` endpoint
-- HTML web interface for image-based diagnosis
-- TensorFlow Lite conversion and quantization for edge devices
-
-## Dataset
-
-[Cell Images for Detecting Malaria](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria) contains 27,558 images, split equally between the two classes (13,779 each). It is downloaded using `kagglehub`.
-
-## Methodology
-
-**Preprocessing**
-
-- Images resized to 64 × 64 RGB and pixel values scaled to [0, 1]
-- Stratified split: 70% training, 15% validation, 15% testing (seed 42)
-- Augmentation on training data only: rotation (20°), zoom (0.2), horizontal flip
-
-**Model architecture**
-
-```
-Input (64×64×3)
- → [Conv2D(32)  → BatchNorm → MaxPool]
- → [Conv2D(64)  → BatchNorm → MaxPool]
- → [Conv2D(128) → BatchNorm → MaxPool]
- → Flatten → Dense(128, ReLU) → Dropout(0.5)
- → Dense(1, Sigmoid)
-```
-
-**Training:** Adam optimizer (learning rate 0.001), binary cross-entropy loss, batch size 32, up to 15 epochs, with `EarlyStopping`, `ReduceLROnPlateau` and `ModelCheckpoint`.
-
-## Results
-
-Evaluated on 4,134 held-out test images:
-
-| Class | Precision | Recall | F1-score |
-|---|---|---|---|
-| Parasitized | 0.97 | 0.95 | 0.96 |
-| Uninfected | 0.95 | 0.97 | 0.96 |
-
-**Overall accuracy: approximately 96%**
-
-| Model format | Size |
-|---|---|
-| Keras (`.keras`) | 2729.83 KB |
-| TFLite float32 | 2674.78 KB |
-| TFLite quantized | 680.46 KB (about 75% smaller than Keras) |
-
-## Tech Stack
-
-Python, TensorFlow/Keras, TensorFlow Lite, scikit-learn, NumPy, Pandas, OpenCV, Pillow, FastAPI, HTML
-
-## Getting Started
-
-```bash
-git clone <your-repository-url>
-cd AI-project---Malaria-Dectection-
-pip install tensorflow scikit-learn numpy pandas opencv-python pillow kagglehub fastapi uvicorn python-multipart
-```
-
-1. Run `Malaria_Detection.ipynb` to train the model and create `malaria_model.keras`.
-2. Start the backend with `uvicorn app:app --reload`.
-3. Open the HTML interface in your browser and upload a cell image.
-
-## Limitations
-
-- Works only on pre-cropped single-cell images, not full blood smear slides
-- Does not identify the *Plasmodium* species, life-cycle stage or parasite density
-- Trained on a single dataset, so accuracy may drop on slides from other laboratories
-
-## Future Scope
-
-- Cell detection on whole slides using YOLO or Mask R-CNN
-- Comparison with transfer-learning models such as ResNet50 and MobileNetV3
-- Patient-level data splitting to reduce data leakage
-- A mobile app using the quantized model
+GitHub: 14singhrandeep1414-art
